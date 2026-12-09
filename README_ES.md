@@ -75,7 +75,7 @@ Los datos originales **no se incluyen** en este repositorio porque el archivo de
 | `Project2_MeryulisZambrano.pdf` | Reporte técnico |
 | `README.md` / `README_ES.md` | Descripción del proyecto (inglés / español) |
 
-El dataset preparado (`stock_prepared.zip`) es demasiado grande para GitHub y está guardado en Google Drive.
+El dataset preparado es demasiado grande para GitHub (3.6 GB), así que está guardado en Google Drive como un archivo comprimido que contiene `stock_prepared.csv`: **[Descargar stock_prepared.zip (697 MB)](https://drive.google.com/file/d/1nK5gIz2l5-Mf-forX1iQ4rnhaUnKq5K0/view?usp=sharing)**
 
 ## Cómo ejecutarlo
 
