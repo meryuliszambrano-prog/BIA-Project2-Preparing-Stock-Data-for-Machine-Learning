@@ -43,7 +43,7 @@ The original data is **not included** in this repository because the prices file
 | Very high `close` values (SCON, CODA, TVIX, TOPS) | Retained (most likely reverse-split adjustments) |
 | Impossible `adj_close` values (AAN, ELJ) | Flagged; `adj_close` excluded from the final dataset |
 | Logical inconsistencies (`high` < `low`, `close` outside range) | Retained and flagged (`quality_issue`) |
-| Extreme daily returns (> +100% or < -100%) | Retained; investigated and documented |
+| Extreme daily returns (> +100% or < -100%) | Retained and flagged (`extreme_return`); some are caused by inconsistent split adjustments |
 
 **2. Create features** (calculated separately for each ticker)
 
@@ -64,7 +64,7 @@ The original data is **not included** in this repository because the prices file
 
 **4. Prepare and save the final dataset**
 - Checked rows, columns, data types, missing values, duplicate ticker + date records and the date range.
-- Saved the result as `stock_prepared.csv` (compressed as `stock_prepared.zip` because of its size).
+- Saved the result as `stock_prepared.csv`, written in blocks of 1,000,000 rows to save memory, and compressed as `stock_prepared.zip` because of its size.
 
 ## Repository Contents
 
@@ -83,7 +83,7 @@ The prepared dataset (`stock_prepared.zip`) is too large for GitHub and is store
 2. Open the notebook in **Google Colab** and run all cells (**Runtime → Run all**).
 3. The notebook mounts Google Drive, extracts the data, prepares it and saves `stock_prepared.zip` in Drive.
 
-Some steps take several minutes because of the size of the data (about 21 million rows).
+Some steps take several minutes because of the size of the data (about 21 million rows). To fit in the memory of a standard Colab session, text columns are stored as categories, unused columns are removed early and the CSV is written in blocks.
 
 ## Tools
 
